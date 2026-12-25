@@ -1,0 +1,36 @@
+name: Feature request
+description: 提议新规则、新产物类型或新视角族
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 现在的问题
+      description: 哪个场景下现有规则不够用？贴出当时的对话片段
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提议的规则
+      description: 写成可执行的规则，而不是理念
+    validations:
+      required: true
+  - type: textarea
+    id: guard
+    attributes:
+      label: 它防住了什么失败
+      description: 每条规则都该能说清防住了什么。没有就说明不该加
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: 放在哪
+      options:
+        - SKILL.md（核心流程）
+        - references/（详细规范）
+        - assets/（空白模板）
+        - scripts/（校验规则）
+    validations:
+      required: true

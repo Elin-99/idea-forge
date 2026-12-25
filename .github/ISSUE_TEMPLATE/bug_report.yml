@@ -1,0 +1,45 @@
+name: Bug report
+description: 报告 Skill 的问题或规则缺陷
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 实际行为 vs 期望行为
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现方式
+      description: 你说的原话 + Skill 的完整输出（可截断但保留关键段落）
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 运行环境
+      description: Claude Code / WorkBuddy / Cursor / 其他；模型名
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 失败发生在哪个阶段
+      options:
+        - 介入判定（该不该介入判断错了）
+        - 归堆（主线/支线/噪声拆错）
+        - 开宽（页面内容质量问题）
+        - 收回（矛盾识别或收敛推力失效）
+        - 走查（完成标志不可观察）
+        - 步骤清单（格式或粒度问题）
+        - 交付（产物或对齐检查问题）
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 你认为应该怎么改
+    validations:
+      required: false
