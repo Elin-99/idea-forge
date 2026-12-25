@@ -1,0 +1,55 @@
+name: validate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 校验示例交付物
+        run: python scripts/validate_delivery.py samples/
+
+      - name: 校验 SKILL.md 格式
+        run: |
+          python - <<'PY'
+          import re, sys
+          s = open('SKILL.md', encoding='utf-8').read()
+          m = re.match(r'---\n(.*?)\n---\n', s, re.S)
+          if not m:
+              print('FAIL: 缺少 YAML frontmatter'); sys.exit(1)
+          fm = m.group(1)
+          for key in ('name:', 'description:', 'agent_created:'):
+              if key not in fm:
+                  print(f'FAIL: frontmatter 缺少 {key}'); sys.exit(1)
+          if 'agent_created: true' not in fm:
+              print('FAIL: agent_created 必须为 true'); sys.exit(1)
+          desc = re.search(r'description:\s*(.*)', fm, re.S).group(1).strip()
+          if len(desc) > 1024:
+              print(f'FAIL: description 过长 ({len(desc)})'); sys.exit(1)
+          if len(desc) < 40:
+              print(f'FAIL: description 过短 ({len(desc)})'); sys.exit(1)
+          print(f'OK: frontmatter 合规，description {len(desc)} 字符')
+          PY
+
+      - name: 检查是否引用了不存在的文件
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          s = open('SKILL.md', encoding='utf-8').read()
+          refs = set(re.findall(r'`((?:references|assets|scripts|samples|tests)/[^`]+\.(?:md|py))`', s))
+          # user-profile.local.md 是用户可选个性化文件，默认不存在，属正常
+          missing = [r for r in sorted(refs)
+                     if not os.path.exists(r) and not r.endswith('.local.md')]
+          if missing:
+              print('FAIL: 引用了不存在的文件:', missing); sys.exit(1)
+          print(f'OK: {len(refs)} 个文件引用全部有效')
+          PY

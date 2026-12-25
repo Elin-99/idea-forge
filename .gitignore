@@ -1,0 +1,17 @@
+# 个人个性化（不提交）
+references/user-profile.local.md
+
+# 系统
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器
+.idea/
+.vscode/
